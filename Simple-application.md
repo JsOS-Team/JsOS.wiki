@@ -6,8 +6,8 @@
 
 Hello world приложение представляет из себя файл index.js в папке helloworld.
 Вот его содержимое:
-
-`// Example application for JsOS
+```js
+// Example application for JsOS
 
 'use strict';
 
@@ -22,7 +22,8 @@ function main(cmd, args, api, res) {
 exports.call = main;
 
 exports.commands = ['helloworld'];
-`
+```
+
 ## Параметры
 appman использует параметр commands для регистрации команд запуска
 (В данном случае, для запуска нужно ввести: start helloworld)
