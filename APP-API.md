@@ -76,6 +76,7 @@ stdio provides access to standart I/O
 
 ## keyboard
 keyboard provides access to keyboard
+
 Following methods are EventControllers, so you should use .add(function) and .remove(function) methods to subscribe/unsubscribe keyboard events
 ### Available methods
 * keyboard.onKeydown - key down event
@@ -94,6 +95,7 @@ For more information check keylogger!
 
 ## mouse
 mouse provides acces to mouse buttons
+
 Following methods are EventControllers, so you should use .add(function) and .remove(function) methods to subscribe/unsubscribe keyboard events
 
 ### Available methods
