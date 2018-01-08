@@ -74,7 +74,7 @@ stdio provides access to standart I/O
 * [get] stdio.color - current font color
 * [get] stdio.bgcolor - current background color
 
-## Keyboard
+## keyboard
 keyboard provides access to keyboard
 Following methods are EventControllers, so you should use .add(function) and .remove(function) methods to subscribe/unsubscribe keyboard events
 ### Available methods
@@ -92,7 +92,7 @@ Events pass an argument (Object):
 }
 For more information check keylogger!
 
-## Mouse
+## mouse
 mouse provides acces to mouse buttons
 Following methods are EventControllers, so you should use .add(function) and .remove(function) methods to subscribe/unsubscribe keyboard events
 
