@@ -34,3 +34,39 @@ appman при запуске приложения вызывает метод ca
 * args {string} - Аргументы (текст после команды)
 * api {object} - [API приложения](https://github.com/PROPHESSOR/jsos/wiki/APP-API)
 * res {function} - Callback для завершения программы
+
+# English
+
+## Simple Application
+
+
+Hello world application is index.js file in helloworld dir.
+Its contents:
+```js
+// Example application for JsOS
+
+'use strict';
+
+function main(cmd, args, api, res) {
+  const io = api.stdio; // short name
+  io.setColor('green'); // set font color to green
+  io.writeLine('Hello World!!!'); // display "Hello World!!!" on the screen
+  io.writeLine(`Command: ${cmd}; Args: ${args}`); // Command: helloworld; Args:
+  return res(0); // Finish execution (0 - OK, 1 - ERR)
+}
+
+exports.call = main;
+
+exports.commands = ['helloworld'];
+```
+
+## Parameters
+appman uses commands parameter to register execution commands
+(i.e. you should type following command to run the program : start helloworld)
+
+## Methods
+appman calls call method on execution with theese aruments:
+* cmd {string} - Command (useful if you defined more than one command in exports.commands )
+* args {string} - Arguments (text after the command)
+* api {object} - [App API](https://github.com/PROPHESSOR/jsos/wiki/APP-API)
+* res {function} - Callback for program to stop
