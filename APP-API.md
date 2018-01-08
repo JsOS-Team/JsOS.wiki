@@ -53,3 +53,58 @@ mouse предоставляет доступ к мыше (пока только
 * 2 - правая клавиша
 
 Подробнее можно узнать в программе keylogger
+
+# English
+
+JsOS API for applications:
+
+## stdio
+stdio provides access to standart I/O
+### Available methods
+* stdio.setColor("string color") - set font color (e.g. "green")
+* stdio.setBackgroundColor("string color") - set background color (e.g. "white")
+* stdio.clear() - clear the screen
+* stdio.write("text") - display text on the screen without line-break
+* stdio.writeLine("text") - display text on the screen with line-break
+* stdio.writeError("text") - display error (red 
+* stdio.read(callback) - read text
+* stdio.readLine(callback) - read string
+
+### Available commands
+* [get] stdio.color - current font color
+* [get] stdio.bgcolor - current background color
+
+## Keyboard
+keyboard provides access to keyboard
+Following methods are EventControllers, so you should use .add(function) and .remove(function) methods to subscribe/unsubscribe keyboard events
+### Available methods
+* keyboard.onKeydown - key down event
+* keyboard.onKeyup - key up event
+
+### Event arguments
+Events pass an argument (Object):
+{
+  type {string} - key type
+  character {string} - key type, if type is "character"
+  alt {bool} - is Alt button pressed 
+  shift {bool} - is Shift button pressed
+  ctrl {bool} - is Ctrl button pressed
+}
+For more information check keylogger!
+
+## Mouse
+mouse provides acces to mouse buttons
+Following methods are EventControllers, so you should use .add(function) and .remove(function) methods to subscribe/unsubscribe keyboard events
+
+### Available methods
+* mouse.onMousedown - mouse key down event
+* mouse.onMouseup - mouse key up event
+* mouse.onMousemove - mouse move event
+
+### Event Arguments
+Events return an argument (Number): mouse key number
+* 0 - left mouse button
+* 1 - middle mouse button
+* 2 - right mouse button
+
+For more information check keylogger!
