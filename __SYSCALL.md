@@ -1,0 +1,30 @@
+# Russian
+Для доступа к низкоуровнему API можно использовать системные вызовы (__SYSCALL).
+Это глобальный JavaScript объект, содержащий функции:
+- log
+- write
+- eval
+- version
+- getCommandLine
+- initrdReadFile
+- initrdReadFileBuffer
+- initrdListFiles
+- initrdGetKernelIndex
+- startProfiling
+- stopProfiling
+- debug
+- takeHeapSnapshot
+- memoryInfo
+- systemInfo
+- reboot
+- bufferAddress
+- memoryBarrier
+- allocDMA
+- getSystemResources
+- stopVideoLog
+- setTime
+- halt
+- acpiGetPciDevices
+- acpiSystemReset
+- acpiEnterSleepState
+- vesaGetCInfo
