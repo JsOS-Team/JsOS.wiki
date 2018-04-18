@@ -1,30 +1,30 @@
 # Russian
 Для доступа к низкоуровнему API можно использовать системные вызовы (__SYSCALL).
 Это глобальный JavaScript объект, содержащий функции:
-- log
+- log - Отображает сообщение в терминале родительской системы (при использовании QEMU)
 - write
-- eval
-- version
-- getCommandLine
-- initrdReadFile
-- initrdReadFileBuffer
-- initrdListFiles
+- eval - Аналог JS eval
+- version - Версия ядра и V8 ({"kernel: Number, "v8": String})
+- getCommandLine - Возвращает параметры запуска (обычно - путь к ядру)
+- initrdReadFile - Читает файл из системного раздела
+- initrdReadFileBuffer - Читает файл в буфер из системного раздела
+- initrdListFiles - Возвращает массив со всеми системными файлами (аналог find в linux)
 - initrdGetKernelIndex
-- startProfiling
-- stopProfiling
+- startProfiling - Запускает профайлинг
+- stopProfiling - Останавливает профайлинг
 - debug
 - takeHeapSnapshot
-- memoryInfo
+- memoryInfo - Информация об используемой и доступной оперативной памяти
 - systemInfo
-- reboot
+- reboot - Перезагрузка ОС
 - bufferAddress
 - memoryBarrier
-- allocDMA
+- allocDMA - Выделить память DMA
 - getSystemResources
 - stopVideoLog
-- setTime
+- setTime - Задать системное время
 - halt
 - acpiGetPciDevices
 - acpiSystemReset
 - acpiEnterSleepState
-- vesaGetCInfo
+- vesaGetCInfo - (временно не работает до реализации VESA)
