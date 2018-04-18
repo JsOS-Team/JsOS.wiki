@@ -1,30 +1,30 @@
 # Russian
 Для доступа к низкоуровнему API можно использовать системные вызовы (__SYSCALL).
 Это глобальный JavaScript объект, содержащий функции:
-- log - Отображает сообщение в терминале родительской системы (при использовании QEMU)
+- log - Отображает сообщение в порт COM1 (при использовании QEMU - в терминале родительской системы)
 - write
 - eval - Аналог JS eval
-- version - Версия ядра и V8 ({"kernel: Number, "v8": String})
+- version - Версия ядра и V8 ({"kernel": Number, "v8": String})
 - getCommandLine - Возвращает параметры запуска (обычно - путь к ядру)
 - initrdReadFile - Читает файл из системного раздела
 - initrdReadFileBuffer - Читает файл в буфер из системного раздела
 - initrdListFiles - Возвращает массив со всеми системными файлами (аналог find в linux)
 - initrdGetKernelIndex
-- startProfiling - Запускает профайлинг
+- startProfiling - Запускает профайлинг (не работает)
 - stopProfiling - Останавливает профайлинг
-- debug
-- takeHeapSnapshot
+- debug - Предназначение неизвестно.
+- takeHeapSnapshot - Снимает снимок кучи V8, но зачем?
 - memoryInfo - Информация об используемой и доступной оперативной памяти
-- systemInfo
+- systemInfo - Зачем?
 - reboot - Перезагрузка ОС
-- bufferAddress
-- memoryBarrier
-- allocDMA - Выделить память DMA
-- getSystemResources
-- stopVideoLog
+- bufferAddress - Получение физического адреса буффера в памяти (внимание, из за страничной памяти может работать не совсем предсказуемо)
+- memoryBarrier - Зачем он в JS?
+- allocDMA - Выделить страницу памяти, обычно используется для DMA. Размер страницы - 2 мегабайта
+- getSystemResources - Получает системные ресурсы вроде IO портов и памяти
+- stopVideoLog - Отключает вывод сообщений ядра на экран, обратного пути нет.
 - setTime - Задать системное время
-- halt
+- halt - Разгрузить процессор и ждать до события (инструкция `hlt` на ассемблере)
 - acpiGetPciDevices
-- acpiSystemReset
-- acpiEnterSleepState
+- acpiSystemReset - Перезагрузка через ACPI
+- acpiEnterSleepState - Изменяет состояние питания. Недоработано, этим можно только выключить.
 - vesaGetCInfo - (временно не работает до реализации VESA)
