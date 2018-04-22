@@ -28,3 +28,34 @@
 - acpiSystemReset - Перезагрузка через ACPI
 - acpiEnterSleepState - Изменяет состояние питания. Недоработано, этим можно только выключить.
 - vesaGetCInfo - (временно не работает до реализации VESA)
+
+# English
+Use syscalls (__SYSCALL) to access low-level API.
+__SYSCALL is a global JavaScript object containing the following functions:
+- log - Shows a message in COM1 (this is parent OS terminal when using QEMU)
+- write
+- eval - practically the same as JS eval
+- version - Core and V8 version ({"kernel": Number, "v8": String})
+- getCommandLine - Returns kernel arguments (usually path to core)
+- initrdReadFile - Reads a file from system partition
+- initrdReadFileBuffer - Reads a file from system partition to a buffer
+- initrdListFiles - Returns an array of all system files (like find in Linux)
+- initrdGetKernelIndex
+- startProfiling - Starts profiling (doesn't work right now)
+- stopProfiling - Stops profiling
+- debug - Unknown (???)
+- takeHeapSnapshot - Takes V8 heap snapshot, but why?
+- memoryInfo - Info about used and available memory
+- systemInfo - Why?
+- reboot - Reboots OS
+- bufferAddress - Returns physical address of a buffer in memory (warning: may work rather odd because of memory pages)
+- memoryBarrier - Why do we need it in JS?
+- allocDMA - Allocates emmory page, usually for DMA. Page size is 2 MB
+- getSystemResources - Returns system resources such as IO ports and memory
+- stopVideoLog - Disables kernel messages, no way to enable back
+- setTime - Sets system time
+- halt - Stop processor and wait for an event (`hlt` instruction in Assembler)
+- acpiGetPciDevices
+- acpiSystemReset - Reboots via ACPI
+- acpiEnterSleepState - Changes power state. Not ready yet, can only be disabled
+- vesaGetCInfo - (not working till VESA implementation is ready)
