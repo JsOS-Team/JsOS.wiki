@@ -24,8 +24,8 @@ for (const device of $$.block.devices) {
 }
 // might print:
 // virtio0
-// sata0
-// sata1
+// hd0
+// hd1
 // etc.
 ```
 
@@ -40,7 +40,7 @@ Each property is an Array with all the devices registered on that type of bus.
 ```js
 // might have properties like:
 $$.block.buses.virtio
-$$.block.buses.sata
+$$.block.buses.hd
 // etc.
 // each with their respective devices:
 for (const device of $$.block.buses.virtio) {
